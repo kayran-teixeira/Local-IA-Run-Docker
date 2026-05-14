@@ -1,0 +1,31 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: assistente_ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      # O ./ aponta para a pasta local onde este YML está
+      - ./dados_ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: assistente_webui
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      # Mantém todo o banco de dados de chats na pasta do projeto
+      - ./dados_webui:/app/backend/data
+    ports:
+      - "3000:8080"
+    depends_on:
+      - ollama
+    restart: unless-stopped
