@@ -34,6 +34,13 @@ Para simplificar o uso diário, este projeto inclui um `Makefile`. Abra o termin
 *   `make status`: Verifica se os contêineres estão rodando corretamente.
 *   `make pull MODEL=<nome>`: Baixa um modelo diretamente para o Ollama (veja a seção "Obtenção de Modelos" abaixo).
 
+### 📊 Monitoramento de Recursos (Tempo Real)
+
+Acompanhar o consumo de hardware é vital para garantir o bom funcionamento dos modelos de IA:
+
+*   `make gpu-stats`: Abre um painel de monitoramento contínuo (atualizado a cada 1 segundo) mostrando o uso de processamento e VRAM da sua placa de vídeo. Pressione `Ctrl+C` para sair.
+*   `make stats`: Abre a telemetria nativa do Docker, exibindo o consumo de RAM e CPU do sistema para cada contêiner ativo. Pressione `Ctrl+C` para sair.
+
 ### 🧹 Comandos de Limpeza e Manutenção
 
 *   `make clean`: Remove contêineres inativos e redes soltas (não apaga seus modelos nem seus chats).

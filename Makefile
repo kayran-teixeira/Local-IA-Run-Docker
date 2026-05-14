@@ -2,7 +2,7 @@
 COMPOSE=docker compose
 OLLAMA_CONTAINER=assistente_ollama
 
-.PHONY: help up down stop restart logs status clean wipe fix-perms pull
+.PHONY: help up down stop restart logs status clean wipe fix-perms pull gpu-stats stats
 
 # Mostra a lista de comandos disponíveis
 help:
@@ -13,6 +13,8 @@ help:
 	@echo "  make restart     - Reinicia os contêineres"
 	@echo "  make logs        - Exibe os logs do sistema em tempo real"
 	@echo "  make status      - Mostra o status dos contêineres"
+	@echo "  make stats       - Monitora o consumo de RAM/CPU dos contêineres em tempo real"
+	@echo "  make gpu-stats   - Monitora o consumo e a VRAM da placa de vídeo em tempo real"
 	@echo "  make clean       - Remove contêineres parados e redes não utilizadas (Limpeza segura)"
 	@echo "  make wipe        - ALERTA: Remove tudo (contêineres, volumes locais e modelos baixados)"
 	@echo "  make fix-perms   - Corrige as permissões das pastas locais geradas pelo Docker"
@@ -35,6 +37,12 @@ logs:
 
 status:
 	$(COMPOSE) ps
+
+stats:
+	docker stats
+
+gpu-stats:
+	watch -n 1 nvidia-smi
 
 clean:
 	$(COMPOSE) down --remove-orphans
