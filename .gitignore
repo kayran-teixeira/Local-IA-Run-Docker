@@ -1,3 +1,4 @@
 dados_ollama/
 dados_webui/
 modelos_api/
+.aider*
